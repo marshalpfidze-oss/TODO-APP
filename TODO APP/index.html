@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+
+<body>
+
+    <h1>Todo App</h1>
+
+    <div class="wrapper">
+
+        <!-- FORM -->
+        <form id="todo-form">
+            <input 
+                type="text" 
+                id="todo-input"
+                placeholder="Write anything and hit enter to add"
+                autocomplete="off"
+            >
+
+            <button type="submit" id="add-button">ADD</button>
+        </form>
+
+        <!-- TODO LIST -->
+        <ul id="todo-list"></ul>
+
+    </div>
+
+</body>
+</html>

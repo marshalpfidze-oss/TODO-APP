@@ -1,0 +1,180 @@
+:root {
+    --primary-color: #1c1d20;
+    --secondary-color: #4a4d57;
+    --background: #101114;
+    --accent-color: #00ffc4;
+    --text-color: #f9f9f9;
+}
+* {
+    margin: 0;
+    padding: 0;
+}
+html{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16pt;
+    color: var(--text-color);
+}
+body{
+    min-height: 100vh;
+    padding: 10px;
+    background-color: var(--background);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+h1{
+    margin-top: 100px;
+    margin-bottom: 20px;
+    font-size: 3rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--accent-color);
+}
+.wrapper{
+    width: 700px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+#todo-input{
+    box-sizing: border-box;
+    padding: 12px 20px;
+    width: 100%;
+    background: none;
+    border: 2px solid var(--secondary-color);
+    border-radius: 1000px;
+    font: inherit;
+    color: var(--text-color);
+    caret-color: var(--accent-color);
+}
+#todo-input:focus{
+    outline: none;
+}
+form{
+    position: relative;
+}
+#add-button{
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    background-color: var(--accent-color);
+    height: 100%;
+    padding: 0 30px;
+    border: none;
+    border-radius: 1000px;
+    font:inherit;
+    font-weight: 600;
+    color: var(--background);
+    cursor: pointer;
+}
+/* TODO ITEM */
+.todo{
+    margin-bottom: 10px;
+    padding: 0 16px;
+    background-color: var(--primary-color);
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between; /* FIX */
+    align-items: center;
+}
+
+/* LEFT SIDE GROUP */
+.todo-left{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-grow: 1;
+}
+
+/* TEXT */
+.todo .todo-text{
+    padding: 15px 0;
+    flex-grow: 1;
+    transition: 200ms ease;
+}
+
+/* CHECK ICON (SVG tick) */
+.check-icon{
+    position: absolute;
+    left: 22px;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.2s ease;
+}
+
+/* HIDE REAL CHECKBOX */
+.todo input {
+    display: none;
+}
+
+/* CUSTOM CIRCLE */
+.custom-checkbox {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--accent-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    transition: 0.2s ease;
+}
+
+/* CHECKMARK INSIDE CIRCLE */
+.custom-checkbox::after {
+    content: "✔";
+    font-size: 14px;
+    color: var(--background);
+    opacity: 0;
+    transition: 0.2s ease;
+}
+
+/* WHEN CHECKED */
+.todo input:checked + .custom-checkbox {
+    background-color: var(--accent-color);
+}
+
+/* SHOW CHECK */
+.todo input:checked + .custom-checkbox::after {
+    opacity: 1;
+}
+
+/* TEXT STYLE */
+.todo input:checked ~ .todo-text {
+    text-decoration: line-through;
+    color: var(--secondary-color);
+}
+/* DELETE BUTTON */
+.delete-button {
+    background: transparent;      /* removes grey layer */
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: 0.2s ease;
+}
+
+/* ICON STYLE (subtle like screenshot) */
+.delete-button svg {
+    width: 20px;
+    height: 20px;
+    fill: #6b6f7a;                /* soft grey */
+    transition: 0.2s ease;
+}
+
+/* HOVER EFFECT */
+.delete-button:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.delete-button:hover svg {
+    fill: red;
+    transform: scale(1.1);
+}
